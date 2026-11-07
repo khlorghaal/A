@@ -20,25 +20,21 @@ proc feed*(r: var FrameReader, chunk: string, deliver: proc(body: string)) =
     if r.headerBytes < 4:
       r.header = (r.header shl 8) or uint32(ord(c))
       inc r.headerBytes
-      if r.headerBytes == 4:
-        if uint64(r.header) > uint64(r.limit):
-          r.failed = true
-          raise newException(ValueError, "frame exceeds limit")
-        r.remaining = int(r.header)
-        r.body = ""
-        if r.remaining == 0:
-          r.header = 0
-          r.headerBytes = 0
-          deliver("")
+      if r.headerBytes < 4: continue
+      if uint64(r.header) > uint64(r.limit):
+        r.failed = true
+        raise newException(ValueError, "frame exceeds limit")
+      r.remaining = int(r.header)
+      r.body = ""
     else:
       r.body.add c
       dec r.remaining
-      if r.remaining == 0:
-        let body = r.body
-        r.body = ""
-        r.header = 0
-        r.headerBytes = 0
-        deliver(body)
+    if r.remaining == 0:
+      let body = r.body
+      r.body = ""
+      r.header = 0
+      r.headerBytes = 0
+      deliver(body)
 
 proc finish*(r: FrameReader) =
   if r.failed or r.headerBytes != 0:
