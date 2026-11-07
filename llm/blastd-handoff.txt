@@ -1,7 +1,4 @@
 blastd extraction
-  local repository: /workspace/blastd, commit 2def2aa; bundle: /workspace/blastd.bundle
-  src/blastd.nim matches A's src/p2p.nim; units and saturation are copied
-  nimble test passes standalone core checks
-  A still imports its original core; extraction is incomplete
-  a shareable Git remote is needed before a portable submodule can be linked
-  preserve separate-library goal; do not commit a VM-only file URL to A
+  A adapts the separately maintained blastd peer-to-peer core through ../src/p2p.nim.
+  See ../docs/ and ../deps/blastd for current integration and time-unit boundaries.
+  Project queues and Git configuration describe remaining work and remote setup.
