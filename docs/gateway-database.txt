@@ -25,12 +25,12 @@ Current implementation
 │  └─ loopback TLS, silent peer and trickled partial-frame deadline tests pass
 ├─ gateway.json persists private roles and report provenance via shared atomic writer
 │  ├─ sessions never persist; reconnect starts fresh source snapshot/revisions
-│  └─ gateway weights remain injected; user accounts/auth fields still absent
+│  └─ owner-endorsed reporters have unit weight; account/auth fields still absent
 ├─ src/gateway.nim: report-state core; host supplies authenticated session epochs
-│  and immutable previous-score weights; auth wiring/standalone executable pending
+│  with unit-weight aggregation; auth wiring/standalone executable pending
 │  ├─ one report per reporter/subject; stale revisions and old sessions rejected
 │  ├─ demotion deletes source reports/session; fresh session clears source snapshot
-│  └─ membership private; reporter-weight source still needs trusted inputs
+│  └─ membership private; owner-endorsed paragons each have weight 1
 ├─ src/gateway_snapshot.nim: draft v1 JSON envelope with paragon rows
 │  ├─ bounded input bytes/entry count; NFC IDs, unique subjects, finite [0,1] values
 │  └─ auth and server wiring external; schema provisional, no deployed compatibility
@@ -81,14 +81,13 @@ Open storage choices
 │  ├─ preserve existing W across login/manual sync; persist prior/observed marker
 │  └─ prior alone never enters witness broadcasts; local observation establishes
 │     firsthand value under existing credibility rules
-├─ gateway reporter-weight input: callback consumes previous combined score;
-│  authoritative witness input needs host/auth provenance, not gameplay inference
 └─ derived cache persistence optional; authoritative input must allow reconstruction
 
 Aggregation rule
 ├─ one current opinion per reporter/subject; repeated packets replace, never add votes
-├─ category contribution = mean(previous_combined[reporter] * reported_value)
-│  ├─ denominator = reporter count, not sum of weights; preserve existing rule
+├─ gateway paragon aggregate = mean(reported_value) over endorsed reporters
+├─ peer swarm contribution = mean(previous_combined[reporter] * reported_value)
+│  ├─ denominator = reporter count, not sum of weights
 │  └─ absent category contributes zero; reject nonfinite/out-of-range input
 ├─ next_combined = .4*witnessed + .4*paragon + .2*swarm
 ├─ compute all next scores from same previous snapshot, then swap once
@@ -212,7 +211,7 @@ Persistence proposal: basic transaction
 └─ test gateway uses build/gateway/db; automated tests use isolated temporary dirs
 
 Work breakdown, suggested sequence
-├─ settle paragon visibility/category source, gateway weight/bootstrap and retention
+├─ settle bootstrap and retention policy; owner-endorsed paragons have unit weight
 ├─ database schemas: provenance, single-file transaction, bounds, legacy migration
 ├─ report ingestion/aggregation independent from network; deterministic tests first
 ├─ gateway executable and bounded TLS/TCP framing; auth callback only in test harness

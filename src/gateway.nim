@@ -1,4 +1,4 @@
-## Gateway report state. Host supplies authenticated sessions and credibility policy.
+## Gateway report state. Host supplies authenticated sessions; endorsed paragons have unit weight.
 import std/[tables, sets, math, json, os, strutils, options]
 import gateway_snapshot
 from trustdb import writeAtomic
@@ -60,21 +60,12 @@ proc receive*(g: var Gateway, reporter, subject: string,
   g.reports[key] = GatewayReport(value: value, revision: revision, deleted: deleted)
   true
 
-proc snapshot*(g: Gateway,
-               credibility: proc(id: string): float32): Table[string, float32] =
-  ## Caller supplies one immutable previous-score view for entire aggregation step.
-  if credibility.isNil: raise newException(ValueError, "missing reporter weights")
-  var weights: Table[string, float32]
+proc snapshot*(g: Gateway): Table[string, float32] =
+  ## Each owner-endorsed paragon contributes one equally weighted report.
   var totals: Table[string, tuple[sum: float64, count: int]]
   for key, report in g.reports:
     if key.reporter notin g.paragons or report.deleted: continue
-    if key.reporter notin weights:
-      let weight = credibility(key.reporter)
-      if classify(weight) in {fcNan, fcInf, fcNegInf} or weight < 0 or weight > 1:
-        raise newException(ValueError, "invalid reporter weight")
-      weights[key.reporter] = weight
-    totals.mgetOrPut(key.subject, (0.0, 0)).sum +=
-      float64(weights[key.reporter])*float64(report.value)
+    totals.mgetOrPut(key.subject, (0.0, 0)).sum += float64(report.value)
     inc totals[key.subject].count
   for subject, total in totals:
     result[subject] = float32(total.sum / float64(total.count))
@@ -84,7 +75,6 @@ type GatewaySession* = object
   epoch*   : uint64
 
 proc dispatch*(g: var Gateway, session: Option[GatewaySession], payload: string,
-               credibility: proc(id: string): float32,
                maxBytes = 65536, maxEntries = 4096): string =
   ## Session originates from host auth, never request fields. Schema provisional.
   if session.isNone: raise newException(ValueError, "authentication required")
@@ -101,7 +91,7 @@ proc dispatch*(g: var Gateway, session: Option[GatewaySession], payload: string,
   let operation = request["operation"].getStr
   if operation == "snapshot":
     if request.len != 2: raise newException(ValueError, "invalid snapshot request")
-    return encodeSnapshot(g.snapshot(credibility), maxBytes, maxEntries)
+    return encodeSnapshot(g.snapshot(), maxBytes, maxEntries)
   if operation notin ["report", "delete"] or principal.playerId notin g.paragons:
     raise newException(ValueError, "report channel unavailable")
   let deleted = operation == "delete"
@@ -140,11 +130,11 @@ proc save*(g: Gateway, directory: string, maxBytes = 16*1024*1024) =
   writeAtomic(directory / "gateway.json", payload)
 
 proc dispatchStored*(g: var Gateway, session: Option[GatewaySession], payload: string,
-                     directory: string, credibility: proc(id: string): float32,
+                     directory: string,
                      maxBytes = 65536, maxEntries = 4096): string =
   ## Publish accepted update only after durable save. Snapshot requests remain read-only.
   var staged = g
-  result = staged.dispatch(session, payload, credibility, maxBytes, maxEntries)
+  result = staged.dispatch(session, payload, maxBytes, maxEntries)
   let reply = parseJson(result)
   if reply.hasKey("accepted") and reply["accepted"].getBool:
     staged.save(directory)

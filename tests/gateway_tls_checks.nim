@@ -100,7 +100,6 @@ proc transactionTransport(certificate, key, path: string) {.async.} =
   var state: Gateway
   state.setParagons(["a"])
   state.beginSession("a", 1)
-  let weights = proc(id: string): float32 = 0.4
   let listener = listenGateway("127.0.0.1", Port(0), certificate, key)
   var sequence = 0
   var errors: seq[string]
@@ -110,7 +109,7 @@ proc transactionTransport(certificate, key, path: string) {.async.} =
                     else: GatewaySession(playerId: "ordinary", epoch: 2)
     inc sequence
     result = proc(body: string): string =
-      state.dispatchStored(some(principal), body, path / "gateway", weights),
+      state.dispatchStored(some(principal), body, path / "gateway"),
     proc(message: string) = errors.add message)
   let context = newContext(verifyMode = CVerifyPeer, caFile = certificate)
   defer: context.destroyContext()
@@ -135,13 +134,13 @@ proc transactionTransport(certificate, key, path: string) {.async.} =
   try:
     let report = "{\"version\":1,\"operation\":\"report\",\"subject\":\"ship\",\"revision\":\"1\",\"value\":0.5}"
     doAssert parseJson(await request(report))["accepted"].getBool
-    doAssert abs(loadGateway(path / "gateway").snapshot(weights)["ship"] - 0.2) < 0.00001
+    doAssert abs(loadGateway(path / "gateway").snapshot()["ship"] - 0.5) < 0.00001
     let snapshot = await request("{\"version\":1,\"operation\":\"snapshot\"}")
     var peer: TrustDb
     peer.setWitness("local", 0.7)
     peer.syncParagon(decodeSnapshot(snapshot, 65536, 4096), path / "peer")
     let restored = trustdb.load(path / "peer")
-    doAssert abs(restored.credibility("ship") - 0.16) < 0.00001
+    doAssert abs(restored.credibility("ship") - 0.4) < 0.00001
     doAssert "ship" notin restored.witnessed
     doAssert restored.witnessed["local"] == 0.7'f32
   finally:

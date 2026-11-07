@@ -29,7 +29,8 @@ Account allocation and session authentication are not implemented.
 
 Agent note
 ├─ player IDs compare in Unicode NFC; compatibility distinctions remain distinct
-└─ weight each paragon or swarm report by the reporter's combined credibility
+├─ gateway owner endorses paragons; each report has weight 1 in gateway aggregate
+└─ peer-side swarm reports use reporter combined credibility
    └─ credibility combines witnessed, paragon and swarm components with .4/.4/.2 weights
 
 gateway keeps paragon membership private; authenticated peers manually fetch aggregate
