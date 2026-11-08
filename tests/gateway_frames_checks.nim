@@ -43,4 +43,29 @@ try:
   discard frame("12345", 4)
   doAssert false
 except ValueError: discard
+block exactLimitAndRecovery:
+  let full = frame("abcd", 4)
+  doAssert full == "\0\0\0\4abcd"
+  var r = initFrameReader(4)
+  var got: seq[string]
+  r.feed(full & frame("", 4) & full, proc(body: string) = got.add body)
+  r.finish()
+  doAssert got == @["abcd", "", "abcd"]
+
+block invalidReaders:
+  var uninitialized: FrameReader
+  try:
+    uninitialized.feed("", proc(body: string) = discard)
+    doAssert false
+  except ValueError: discard
+  var r = initFrameReader(4)
+  try:
+    r.feed("", nil)
+    doAssert false
+  except ValueError: discard
+  var got = ""
+  r.feed(frame("ok", 4), proc(body: string) = got = body)
+  r.finish()
+  doAssert got == "ok"
+
 echo "gateway framing checks passed"
