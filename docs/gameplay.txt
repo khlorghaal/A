@@ -17,3 +17,22 @@ current gameplay
 weapon hit reports
 ├─ a weapon hit is not owned like an entity state update
 └─ hit resolution and defender-favoring rules remain deferred
+
+review clarification — 2026-11-07
+May peers change speed along the protected local direction?
+A. Preserve commanded speed too; peer correction remains positional.
+B. Allow speed correction along that direction; no turning, reversal or undoing brake.
+No answer assumed. Direction protection and center brake are settled.
+
+User feedback, verbatim
+
+>A, direction shifts would be most disorienting. velocity shifts may be most promiscuous
+>always preserve local direction.
+
+>central button for break
+
+> ah so its analogous to a gaussian? ie its needed for smoothness upon varied dt. that makes sense. note
+
+Smoothing uses exponential decay, rather than Gaussian filtering. For fixed
+target/rate, two half-steps equal one full step. Ship motion remains constant
+velocity between commands. Original explanation: OptMem #196.
