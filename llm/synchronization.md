@@ -1,5 +1,9 @@
 # Typed state synchronization
 
+Historical implementation rationale. Agreed controls have since changed;
+current decisions: ../docs/gameplay.txt; pending work: ../docs/todo.txt.
+The behavior described below is not a specification for the revised controls.
+
 Ship.kin is sync_k2: a position p and velocity v in world units per second. sync_v2, sync_f and sync_b still mark ordinary vectors, scalars and persistent boolean state. fieldPairs derives encoding and reconciliation from these types; unmarked fields stay local. sync_v2 is structurally a float32 tuple. Each kinetic pair is explicit, so replication does not guess which position belongs to which velocity.
 
 The game integrates kin.drift(dt). Directional buttons still move one cell per press; they do not predict held input. The demonstration's random drift now sets velocity and integrates elapsed time. There is no acceleration model. Rendering and camera centering use kin.p as a simple offset.

@@ -1,5 +1,9 @@
 # Research scouts
 
+Historical research snapshot. Current gateway policy: owner-endorsed paragons
+have unit weight; see ../gateway-database.txt and current source. Earlier
+questions, source references and proposed policies below may be obsolete.
+
 ## Paragon visibility and reporter weights
 
 Question: resolve active todo `settle paragon visibility and gateway reporter-weight inputs` (`docs/todo.txt:3`).

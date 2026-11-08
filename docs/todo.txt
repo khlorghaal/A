@@ -1,6 +1,12 @@
+movement and synchronization
+├─ settle speed correction: preserve commanded speed or allow changes along local direction
+├─ directional controls set velocity; center pad button brakes; no mass/input prediction
+├─ preserve local direction and braking under peer correction
+├─ reliable command delivery, distinct from replaceable state reports;
+│  obsolete commands must not undo newer commands
+└─ reconcile freshness/latency trust with the current unconditional 250ms cutoff
+
 gateway
-├─ provide trusted combined-credibility inputs to gateway reporter weights; auth
-│  provenance waits for user specification
 ├─ wire manual aggregate snapshot sync to authenticated clients; dispatch and
 │  full-replacement handling exist, live auth/client transport waits for specification
 └─ live gateway serving; current executable remains preflight until auth/session

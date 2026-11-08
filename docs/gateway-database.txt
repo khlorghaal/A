@@ -1,4 +1,6 @@
 Gateway and database draft
+├─ role: discovery/trust support for A's small TI demo; game scope: gameplay.txt
+│  └─ implementation scope and deferrals: docs/todo.txt
 ├─ pseudocode describes target; implemented components listed separately below
 ├─ gateway: separate executable, TLS over TCP, framed custom messages; no HTTP
 ├─ peers: UDP, own auth; blastd receives authenticated lifecycle/data from host

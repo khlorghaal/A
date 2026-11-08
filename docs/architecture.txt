@@ -1,4 +1,6 @@
 architecture
+├─ purpose: support the small TI demo described in gameplay.txt
+├─ agreed changes: gameplay.txt; implementation tasks and open speed policy: todo.txt
 ├─ client trust wiring
 │  ├─ shared TrustDb: load under writer lease, advance/exchange each frame, save on exit
 │  ├─ datakinds: ship=1, firsthand witness=2; bootstrap newly known player IDs once
@@ -6,9 +8,12 @@ architecture
 │  └─ test adapter supplies synthetic IDs/configured ping, not production authentication
 ├─ synchronization
 │  ├─ sync_k2 pairs position and velocity; integrate velocity without acceleration
-│  ├─ sample age advances received position by velocity × age, capped by a .25s horizon
+│  ├─ sample age advances received position by velocity × age; current .25s cutoff
+│  │  must be reconsidered alongside latency-based trust
 │  ├─ owners are tracked by entity UID; owner influence is configurable
 │  ├─ correction: alpha = 1 - exp(-k*W*dt/(1 + L + W)), default k=8/s
+│  │  └─ exponential settling is frame-duration consistent for fixed target/rate;
+│  │     separate from constant-velocity ship motion
 │  ├─ sync_b is persistent state with hysteresis, not one-shot event delivery
 │  └─ transport is external; test-only loopback uses a shared monotonic clock
 ├─ proposed credibility evolution
@@ -25,6 +30,7 @@ Client database paths
 └─ the client loads trust data on startup and saves on clean exit; policy integration remains pending
 
 current code
+├─ src/a.nim owns the demo scenario, game loop and replication/trust wiring
 ├─ src/p2p.nim adapts local blastd checkout; host supplies authenticated transport
 │  ├─ blastd core uses raw uint64 milliseconds; `NoPing` marks unknown ping
 │  └─ host keeps seconds for interpolation and converts tick duration at adapter;

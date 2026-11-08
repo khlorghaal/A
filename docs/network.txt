@@ -1,3 +1,8 @@
+Networking supports A's reduced TI demo; game scope: gameplay.txt.
+Service and authentication proposals follow docs/todo.txt, including deferrals.
+Agreed control commands require reliable delivery, separately from replaceable
+state reports; this command path remains unimplemented. See gameplay.txt and todo.txt.
+
 network
 ├─ gateway/database draft and pseudocode: docs/gateway-database.txt
 ├─ client runs trust exchange and position policy; production authenticated transport pending

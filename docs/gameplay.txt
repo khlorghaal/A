@@ -1,4 +1,14 @@
-gameplay
+A is a small demo reduced from TI for attainability, compensating for overambition.
+TI's broader design supplies context; docs/todo.txt defines work and deferrals.
+
+agreed controls — pending implementation
+├─ direction buttons set velocity immediately; mass unused; no input prediction
+├─ center pad button brakes to zero
+├─ preserve local direction through peer correction; braking remains stopped
+├─ peer correction of speed remains undecided
+└─ button commands require reliable delivery
+
+current gameplay
 ├─ A is the glyph of a ship
 ├─ arrows and on-screen directional buttons move one cell per press
 ├─ camera tracks the local ship using an offset
