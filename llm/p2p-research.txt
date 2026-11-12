@@ -104,7 +104,7 @@ Illustrative budget only: 32 relevant entities * 24 payload bytes * 30 updates/s
 
 A simple sampler need not sort the whole world. Walk a compact candidate set from a rotating cursor, accumulate urgency, and try records until the packet byte budget is exhausted. A bounded scan and an age cap can be easier to reason about than a globally ranked scheduler. Measure starvation and freshness tails before deciding that the extra scheduling machinery is useful. This is a proposed implementation direction, not a measured optimization.
 
-Keep simulation rate, send rate and render rate independent. Use dt in both physical integration and sampling probability: p(dt)=1-exp(-lambda*dt) preserves a desired attempt hazard across frame rates. The current drift and fixed-per-tick P2P sampling do not yet satisfy that property. Batch once per frame and process capped work, rather than performing expensive scans/decode for each field or packet.
+Keep simulation rate, send rate and render rate independent. Use dt in both physical integration and sampling probability: p(dt)=1-exp(-lambda*dt) preserves a desired attempt hazard across frame rates. The current drift and fixed-per-tick P2P sampling do not yet satisfy that property. #- verify this current-code claim before reuse; this file is a research proposal and may have drifted from source. Batch once per frame and process capped work, rather than performing expensive scans/decode for each field or packet.
 
 7. Where approximation is friendly and where it fights physics
 

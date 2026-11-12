@@ -1,7 +1,7 @@
 A is a small demo reduced from TI for attainability, compensating for overambition.
 TI's broader design supplies context; docs/todo.txt defines work and deferrals.
 
-agreed controls — pending implementation
+agreed controls — pending implementation #- distinguish these pending controls from the different arrows/on-screen movement listed below as current gameplay
 ├─ direction buttons set velocity immediately; mass unused; no input prediction
 ├─ center pad button brakes to zero
 ├─ preserve local direction through peer correction; braking remains stopped

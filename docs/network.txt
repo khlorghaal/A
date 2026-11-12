@@ -29,7 +29,7 @@ the gateway recieves trust_swarm from its paragons, it does not speak with non-p
 
 paragons and friends are simply player ids. gateway allocates player accounts and unique string ids. player id is full utf including emojis and diacritics and zalgo.
 
-Current implementation: PeerId is uint64; trust stores use NFC player IDs.
+Current implementation: PeerId is uint64; trust stores use NFC player IDs. #- preceding paragraphs present account allocation and full-Unicode string IDs as facts; separate implemented behavior from proposal
 Account allocation and session authentication are not implemented.
 
 Agent note
