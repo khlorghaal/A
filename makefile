@@ -57,6 +57,7 @@ build/blastd-testpass: $(blastd_sources)
 test: build/blastd-testpass
 	mkdir -p build
 	nim c $(fgs) -o:build/game-checks -d:aTests -r src/a.nim
+	nim c $(fgs) -o:build/reliable-checks -r tests/reliable_checks.nim
 	nim c $(fgs) -o:build/sync-checks           -r tests/sync_checks.nim
 	nim c $(fgs) -o:build/doot-hash-checks      -r tests/doot_hash_checks.nim
 	nim c $(fgs) -o:build/hmap-checks           -r tests/hmap_checks.nim

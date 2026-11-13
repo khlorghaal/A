@@ -2,6 +2,7 @@
 """Keep a PTY ready for A; accept one JSON command per line on stdin."""
 import argparse
 import codecs
+import difflib
 import fcntl
 import json
 import os
@@ -25,6 +26,13 @@ COLORS = dict(zip(
      '00ffff', 'ffffff']))
 KEYS = {'Up': b'\x1b[A', 'Down': b'\x1b[B', 'Left': b'\x1b[D',
         'Right': b'\x1b[C', 'Escape': b'\x1b', 'Ctrl-C': b'\x03'}
+
+
+def frame_diff(previous, frame, name):
+    delta = difflib.unified_diff(previous or [], frame,
+        fromfile="previous" if previous is not None else "empty",
+        tofile=name, lineterm="")
+    return "\n".join(delta) + "\n"
 
 
 def render(screen, path):
@@ -67,6 +75,7 @@ def main():
     master = child = None
     raw = bytearray()
     commands = bytearray()
+    previous_frame = None
 
     def report(**data):
         print(json.dumps(data), flush=True)
@@ -77,7 +86,7 @@ def main():
         screen.resize(height, width)
 
     def command(data):
-        nonlocal master, child, width, height
+        nonlocal master, child, width, height, previous_frame
         action = data['action']
         if action == 'start':
             if child is not None: raise ValueError('Game already started; create a new session to restart.')
@@ -115,8 +124,11 @@ def main():
             out.mkdir(parents=True, exist_ok=True)
             (out / f'{name}.txt').write_text('\n'.join(screen.display))
             (out / f'{name}.ansi').write_bytes(raw)
+            frame = list(screen.display)
+            (out / f'{name}.diff').write_text(frame_diff(previous_frame, frame, name))
+            previous_frame = frame
             render(screen, out / f'{name}.png')
-            report(capture=str(out / f'{name}.png'))
+            report(capture=str(out / f'{name}.png'), diff=str(out / f'{name}.diff'))
         elif action == 'stop':
             return False
         else:

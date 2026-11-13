@@ -1,9 +1,7 @@
 movement and synchronization
-├─ settle speed correction: preserve commanded speed or allow changes along local direction
-├─ directional controls set velocity; center pad button brakes; no mass/input prediction
-├─ preserve local direction and braking under peer correction
 ├─ reliable command delivery, distinct from replaceable state reports;
-│  obsolete commands must not undo newer commands
+│  obsolete commands must not undo newer commands; finish reconnect epochs,
+│  ingress bounds, fire-event overflow and production authenticated transport
 └─ reconcile freshness/latency trust with the current unconditional 250ms cutoff
 
 gateway
@@ -25,9 +23,9 @@ credibility and reliability
 	
 defer>>>
 
-toml_serialization: report TOML 1.0 writer escapes for apostrophe and ESC upstream
-
-vterm capture: represent motion appropriately, perhaps with a diff or B-frames, whichever is easier
+toml_serialization: TOML 1.0 writer emits invalid \' and \e escapes;
+  replace apostrophe escape with literal apostrophe and ESC with \u001B;
+  A currently compensates in trustdb.nim
 
 Futhark PR: detect Termux system headers for opir
 
@@ -74,7 +72,6 @@ friend trust
 
 decentral auth and gateways, fully trusted replication for load and geography
 
-docs: excom can be abnegated by manual edit of gw db
 
 firewalls
   gw

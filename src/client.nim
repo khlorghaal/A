@@ -18,7 +18,7 @@ type
   i2*       = tuple[x, y: int32]
   rgb*      = uint32
   Grapheme* = distinct string
-  Action*   = enum actU, actL, actR, actD, actF
+  Action*   = enum actU, actL, actR, actD, actBrake, actF
 
   Cell* = object
     g*      : Grapheme
@@ -87,9 +87,9 @@ const pad* = [ # paired display / hit map; widths are terminal columns
   "    │↑↑↑│    ", "    uuuuu    ",
   "    │↑↑↑│    ", "    uuuuu    ",
   "┌───┼───┼───┐", "llll     rrrr",
-  "│←←←│   │→→→│", "llll     rrrr",
-  "│←←←│   │→→→│", "llll     rrrr",
-  "│←←←│   │→→→│", "llll     rrrr",
+  "│←←←│   │→→→│", "llll bbb rrrr",
+  "│←←←│ ■ │→→→│", "llll bbb rrrr",
+  "│←←←│   │→→→│", "llll bbb rrrr",
   "└───┼───┼───┘", "llll     rrrr",
   "    │↓↓↓│    ", "    ddddd    ",
   "    │↓↓↓│    ", "    ddddd    ",
@@ -112,4 +112,5 @@ proc drawPad*(mouse: i2, act: proc(a: Action)) =
   of 'l': act(actL)
   of 'r': act(actR)
   of 'd': act(actD)
+  of 'b': act(actBrake)
   else: discard

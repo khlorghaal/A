@@ -1,7 +1,10 @@
 Networking supports A's reduced TI demo; game scope: gameplay.txt.
 Service and authentication proposals follow docs/todo.txt, including deferrals.
 Agreed control commands require reliable delivery, separately from replaceable
-state reports; this command path remains unimplemented. See gameplay.txt and todo.txt.
+state reports; a retry/ACK path exists for the test transport. Reconnect epochs,
+authentication and production delivery remain unfinished. After reconnect, sequence
+numbers restart: a delayed old command or ACK can be mistaken for a new one.
+A transport-defined session boundary must reject old traffic. See gameplay.txt and todo.txt.
 
 network
 ├─ gateway/database draft and pseudocode: docs/gateway-database.txt

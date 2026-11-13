@@ -1,16 +1,18 @@
 A is a small demo reduced from TI for attainability, compensating for overambition.
 TI's broader design supplies context; docs/todo.txt defines work and deferrals.
 
-agreed controls — pending implementation #- distinguish these pending controls from the different arrows/on-screen movement listed below as current gameplay
+controls
 ├─ direction buttons set velocity immediately; mass unused; no input prediction
 ├─ center pad button brakes to zero
 ├─ preserve local direction through peer correction; braking remains stopped
-├─ peer correction of speed remains undecided
-└─ button commands require reliable delivery
+├─ peer correction may change speed along the commanded direction
+├─ button actions travel as peer-scoped sequenced commands with ACKs and retries
+├─ receivers buffer reordering, suppress duplicates, and apply latest movement per peer
+└─ reserved transport kind 65535; reconnect safety and production transport remain open
 
 current gameplay
 ├─ A is the glyph of a ship
-├─ arrows and on-screen directional buttons move one cell per press
+├─ arrows and on-screen directional buttons set velocity; center pad brakes
 ├─ camera tracks the local ship using an offset
 └─ hit adjudication and defender-favoring rules remain unimplemented
 
@@ -22,7 +24,7 @@ review clarification — 2026-11-07
 May peers change speed along the protected local direction?
 A. Preserve commanded speed too; peer correction remains positional.
 B. Allow speed correction along that direction; no turning, reversal or undoing brake.
-No answer assumed. Direction protection and center brake are settled.
+Decision: B. Direction protection and center brake remain settled.
 
 User feedback, verbatim
 

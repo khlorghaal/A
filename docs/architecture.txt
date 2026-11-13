@@ -1,6 +1,6 @@
 architecture
 ├─ purpose: support the small TI demo described in gameplay.txt
-├─ agreed changes: gameplay.txt; implementation tasks and open speed policy: todo.txt
+├─ agreed changes: gameplay.txt; implementation tasks: todo.txt
 ├─ client trust wiring
 │  ├─ shared TrustDb: load under writer lease, advance/exchange each frame, save on exit
 │  ├─ datakinds: ship=1, firsthand witness=2; bootstrap newly known player IDs once
@@ -9,7 +9,8 @@ architecture
 ├─ synchronization
 │  ├─ sync_k2 pairs position and velocity; integrate velocity without acceleration
 │  ├─ sample age advances received position by velocity × age; current .25s cutoff
-│  │  must be reconsidered alongside latency-based trust
+│  │  bounds extrapolation; ping-based trust weights accepted samples separately
+│  │  └─ latency beyond the cutoff yields no position influence, even if trusted
 │  ├─ owners are tracked by entity UID; owner influence is configurable
 │  ├─ correction: alpha = 1 - exp(-k*W*dt/(1 + L + W)), default k=8/s
 │  │  └─ exponential settling is frame-duration consistent for fixed target/rate;

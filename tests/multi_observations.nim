@@ -24,9 +24,9 @@ proc checkMotion*(before, after: openArray[Position], elapsed: float64): seq[flo
     maxX = max(maxX, after[i].x)
     minY = min(minY, after[i].y)
     maxY = max(maxY, after[i].y)
-    doAssert abs(after[i].x - before[i].x - 4*elapsed) < 0.5
+    doAssert abs(after[i].x - before[i].x) < 0.3
     let displacement = before[i].y - after[i].y
     result.add displacement
-    doAssert displacement > 0.2
+    doAssert abs(displacement - elapsed) < 0.5
   doAssert maxX - minX < 0.3
   doAssert maxY - minY < 0.3

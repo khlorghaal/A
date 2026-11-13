@@ -73,6 +73,11 @@ Data ownership
    ├─ recent signins and bootstrap contacts: bounded; no reliable logoff knowledge
    └─ pending handoffs and snapshot generations
 
+Manual role recovery
+├─ stop gateway, back up gateway.json, restore the player in `paragons`, then restart
+├─ this restores gateway role only; it does not clear peer-side witnessed trust locks
+└─ runtime demotion already deletes that paragon's source reports and session
+
 Open storage choices
 ├─ peer swarm persistence: current volatile behavior versus historical durable-store goal
 ├─ gateway report retention, source expiry and account deletion policy
